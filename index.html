@@ -7,20 +7,43 @@
   <meta name="description" content="Chengzhong Wang, Ph.D. student in Computer Science at Virginia Tech.">
   <meta name="author" content="Chengzhong Wang">
   <meta name="keywords" content="Chengzhong Wang, Virginia Tech, Computer Science">
-  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Chengzhong Wang">
+  <meta property="og:description" content="Ph.D. student in Computer Science at Virginia Tech.">
+  <meta property="og:url" content="https://aronwang02.github.io/">
+  <meta property="og:image" content="https://aronwang02.github.io/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chengzhong Wang, Ph.D. student in Computer Science, Virginia Tech">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* the visitor's own light / dark choice, applied before the first paint */
+    (function () {
+      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="stylesheet" href="stylesheet.css?v=20261126d">
 </head>
 <body>
   <header class="topbar">
     <nav class="container nav" aria-label="Sections">
       <a class="brand" href="#about">Chengzhong Wang</a>
-      <div class="nav-links">
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
-        <a href="#misc">Misc.</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#publications">Publications</a>
+          <a href="#experience">Experience</a>
+          <a href="#misc">Misc.</a>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        </button>
       </div>
     </nav>
   </header>
@@ -28,7 +51,7 @@
   <main class="container">
     <section id="about" class="hero">
       <div class="side">
-        <img class="avatar" src="images/me.jpg" alt="Photo of Chengzhong Wang" width="600" height="800">
+        <div class="avatar-ring"><img class="avatar" src="images/me.jpg" alt="Photo of Chengzhong Wang" width="600" height="800"></div>
         <blockquote class="quote">
           <p>&ldquo;Huxley feared that what we love will ruin us.&rdquo;</p>
           <footer>&mdash; <a href="https://en.wikipedia.org/wiki/Amusing_Ourselves_to_Death" target="_blank" rel="noopener">Neil Postman</a></footer>
@@ -37,7 +60,7 @@
       <div class="intro">
         <div class="head">
           <h1>Chengzhong Wang</h1>
-          <p class="affil">Ph.D. student in Computer Science, <a href="https://www.cs.vt.edu/" target="_blank" rel="noopener">Virginia Tech</a></p>
+          <p class="affil">Ph.D. student in Computer Science, <a class="vt" href="https://www.cs.vt.edu/" target="_blank" rel="noopener">Virginia Tech</a></p>
         </div>
         <p>
           Welcome to my homepage! I&rsquo;m a first-year Computer Science Ph.D. student at
@@ -73,7 +96,7 @@
       <p class="note">* equal contribution</p>
 
       <article class="card">
-        <a class="thumb" href="https://aronwang02.github.io/LoopSeek/" target="_blank" rel="noopener"><img src="images/thumb_loopseek.webp" alt="LoopSeek searches a tree of video windows and System II answers once" width="760" height="384" loading="lazy"></a>
+        <a class="thumb" href="https://aronwang02.github.io/LoopSeek/" target="_blank" rel="noopener"><img src="images/thumb_loopseek.webp" alt="LoopSeek searches a tree of video windows and System II answers once" width="760" height="384" loading="lazy"><span class="anim anim-loopseek" aria-hidden="true"></span></a>
         <div class="body">
           <p class="title"><span class="venue v-preprint">arXiv 2026</span>LoopSeek: Decoupling System One Search from System Two Answering for Long Video Understanding</p>
           <p class="authors"><strong>Chengzhong Wang*</strong>, <a href="https://swindblowing.github.io/homepage/" target="_blank" rel="noopener">Lang Lin*</a>, <a href="https://xinyangatk.github.io/" target="_blank" rel="noopener">Xinyang Liu</a>, <a href="https://yinyueqin.github.io/" target="_blank" rel="noopener">Yueqin Yin</a>, <a href="https://mingyuanzhou.github.io/" target="_blank" rel="noopener">Mingyuan Zhou</a>, <a href="https://answ.in/" target="_blank" rel="noopener">Shengwei An</a></p>
@@ -146,5 +169,27 @@
   <footer class="container site-footer">
     <p>Last updated: November 2026</p>
   </footer>
+  <script>
+    /* light / dark switch: the system setting until the visitor picks one, then that choice */
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      var root = document.documentElement, mq = window.matchMedia('(prefers-color-scheme: dark)');
+      function theme() { return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+      function label() {
+        var dark = theme() === 'dark';
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        btn.title = dark ? 'Light mode' : 'Dark mode';
+      }
+      btn.addEventListener('click', function () {
+        var next = theme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        label();
+      });
+      if (mq.addEventListener) mq.addEventListener('change', label);
+      label();
+    })();
+  </script>
 </body>
 </html>
